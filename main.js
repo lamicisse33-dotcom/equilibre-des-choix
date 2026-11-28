@@ -1,4 +1,4 @@
-import {jouerVisionAfricaine,preparerVisionAfricaine} from './destin-afrique.js?v=1';
+import {jouerVisionAfricaine,preparerVisionAfricaine} from './destin-afrique.js?v=2';
 import {initialiserSource,sourceVisible,enregistrerSource,celebrerSource} from './source-harmonie.js?v=85';
 import { dessinerVisuel, visuelEcho } from './visuels-contextuels.js?v=83';
 /**
