@@ -1,5 +1,7 @@
 /* Scènes cinématographiques africaines — fichiers WebP animés, chargés à la demande. */
 const ASSETS={
+ malade:{file:'destin-afrique-malade-secouru.webp',title:'UNE VIE SECOURUE',sound:'rainHope',at:100},
+ refus:{file:'destin-afrique-porte-fermee.webp',title:'UNE OCCASION PERDUE',sound:'rainRegret',at:100},
  coffre:{file:'destin-afrique-coffre.webp',title:'COFFRE PIÉGÉ',sound:'blast',at:1200},
  grenier:{file:'destin-afrique-grenier.webp',title:'SEMENCES PERDUES',sound:'wind',at:400},
  operation:{file:'destin-afrique-operation.webp',title:'OPÉRATION SUSPENDUE',sound:'alert',at:400},
@@ -7,6 +9,8 @@ const ASSETS={
 };
 export function choisirVisionAfricaine(echo){
  const t=(echo?.titre||'').toLowerCase(),v=(echo?.texte||'').toLowerCase();
+ if(t.includes('visiteur sous la pluie')&&v.includes('que vous avez accueilli'))return ASSETS.malade;
+ if(t.includes('visiteur sous la pluie')&&v.includes('apprenez son décès'))return ASSETS.refus;
  if(t.includes('coffre')&&v.includes('était piégé')&&!v.includes('sécuriser'))return ASSETS.coffre;
  if(t.includes('semences')&&v.includes('semences ont été consommées'))return ASSETS.grenier;
  if(t.includes('allié silencieux')&&/suspension évite|suspension permet/.test(v))return ASSETS.operation;
@@ -51,6 +55,12 @@ function sonScene(state,kind){
  for(let i=0;i<a.length;i++){let t=i/ac.sampleRate;slow=.94*slow+.06*(Math.random()*2-1);a[i]=kind==='blast'?(slow*2.8+(Math.random()*2-1)*Math.exp(-t*14)*.5)*Math.exp(-t*3.1):slow*(.6+.4*Math.sin(t*8))*Math.sin(Math.PI*t/duration)*1.4;}
  n.buffer=b;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=kind==='blast'?950:600;n.connect(lp);lp.connect(out);n.start(now);
  if(kind==='blast'){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(95,now);o.frequency.exponentialRampToValueAtTime(29,now+.7);g.gain.setValueAtTime(.7,now);g.gain.exponentialRampToValueAtTime(.001,now+.9);o.connect(g);g.connect(out);o.start(now);o.stop(now+.92);}
+ }else if(kind==='rainHope'||kind==='rainRegret'){
+ const dur=2.85,b=ac.createBuffer(1,Math.ceil(ac.sampleRate*dur),ac.sampleRate),samples=b.getChannelData(0);let previous=0;
+ for(let i=0;i<samples.length;i++){const t=i/ac.sampleRate,raw=Math.random()*2-1;previous=.86*previous+.14*raw;samples[i]=(raw*.14+previous*.4)*Math.min(1,t*9,(dur-t)*4)*(1-t*.16);}
+ const n=ac.createBufferSource(),filter=ac.createBiquadFilter();filter.type='bandpass';filter.frequency.value=1700;filter.Q.value=.55;n.buffer=b;n.connect(filter);filter.connect(out);n.start(now);
+ if(kind==='rainHope'){[196,247,294,392].forEach((f,i)=>note(f,1.05+i*.23,.85,.14));}
+ else{[196,175,147].forEach((f,i)=>note(f,1.15+i*.25,.9,.18));}
  }else if(kind==='alert'){[0,.32,.64].forEach(t=>note(480,t,.24,.35,'triangle'));}
  else{[660,880,1100,1320,1760].forEach((f,i)=>note(f,i*.13,.7,.23,'sine'));[196,294,392].forEach(f=>note(f,.25,1.3,.12,'sine'));}
  }catch{}
