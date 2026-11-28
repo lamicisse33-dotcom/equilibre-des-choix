@@ -1,4 +1,4 @@
-const VERSION = 'v89-destin-bourse';
+const VERSION = 'v90-destin-africain';
 const CACHE_NAME = `equilibre-${VERSION}`;
 
 // Dependances distantes : mises en cache a la volee, jamais en precache
@@ -45,7 +45,8 @@ const ASSETS = [
   './transition-controller.js',
   './ui-controller.js',
   './ui-controller.js?v=84',
-  './main.js?v=85',
+  './main.js?v=90',
+  './destin-afrique.js?v=1',
   './vfx-controller.js',
   './assets/card-back-texture-v2.webp',
   './assets/card-back-texture.webp',
