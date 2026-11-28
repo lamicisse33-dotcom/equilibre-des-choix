@@ -1,3 +1,4 @@
+import {jouerVisionAfricaine,preparerVisionAfricaine} from './destin-afrique.js?v=1';
 import {initialiserSource,sourceVisible,enregistrerSource,celebrerSource} from './source-harmonie.js?v=85';
 import { dessinerVisuel, visuelEcho } from './visuels-contextuels.js?v=83';
 /**
@@ -942,7 +943,7 @@ class App {
         const rows=dialog.querySelector('[data-echo-effets]');rows.replaceChildren();
         ['Spiritualité','Amour','Santé','Argent'].forEach((name,i)=>{const delta=echo.delta[i];const row=document.createElement('div');row.textContent=(i===3?'Bourse':name)+' : '+(delta>0?'+':'')+delta;row.style.color=delta>0?'#9ce8bc':delta<0?'#ff998e':'#b9b5a9';if(i===3){row.style.fontWeight='700';row.style.fontSize='1.25em';row.style.padding='6px';}rows.append(row);});
         dialog.addEventListener('close',()=>{this.ui.arreterLecture();this.continuerApresSource();},{once:true});
-        jouerVision(echo,this.audio,()=>{dialog.showModal();this.ui.lireDestin(echo.texte);});
+        jouerVisionAfricaine(echo,this.audio,()=>{dialog.showModal();this.ui.lireDestin(echo.texte);},jouerVision);
     }
 
     confirmCard(data, mesh) {
@@ -952,6 +953,7 @@ class App {
         this.isProcessing = true;
 
         this.engine.applyCard(data);
+        preparerVisionAfricaine(this.engine.choixSimples?.destin?.plan);
         this._sourceRewards=this.engine.choixSimples?enregistrerSource(this.engine.choixSimples):[];
         if(this.engine.choixSimples){const h=this.engine.choixSimples.history.at(-1);if(h){const e=document.getElementById('retour-decision');e.textContent=explicationChoix(h.situation,h.choice);e.hidden=false;clearTimeout(this._retourDecisionTimer);this._retourDecisionTimer=setTimeout(()=>{e.hidden=true;},6500);}}
         if(!this.engine.choixSimples)this.narrative.onCardPlayed(data);
