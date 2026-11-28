@@ -1,5 +1,5 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Équilibre des choix — Studio du destin</title><style>body{background:#080b15;color:#efe1c2;font:16px system-ui;margin:0;padding:24px}main{max-width:850px;margin:auto}h1{font:30px Georgia;color:#e9c77d}p{line-height:1.5;color:#c8c0b1}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px}button,a{font:inherit}button{min-height:62px;background:#17222c;color:#f4d99d;border:1px solid #9e824b;border-radius:12px;padding:12px;cursor:pointer}button:focus-visible{outline:3px solid white}a{color:#e9c77d}#result{min-height:70px;padding:15px 0}label{display:block;margin:16px 0}</style><main><a href="./">← Retour au jeu</a><h1>Studio du destin</h1><p>Testez les quatre cinématiques africaines en plein écran. Cette démonstration ne modifie ni votre partie ni vos trophées.</p><label><input type="checkbox" id="sound" checked> Effets sonores</label><div class="grid" id="list"></div><div id="result" role="status"></div><p>Quatre cinématiques africaines 3D · environ 3 secondes · chargement individuel. Les autres scènes ne sont pas encore disponibles en 3D.</p></main><script type="module">
-import {jouerVisionAfricaine,choisirVisionAfricaine} from './destin-afrique.js?v=1';
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Équilibre des choix — Studio du destin</title><style>body{background:#080b15;color:#efe1c2;font:16px system-ui;margin:0;padding:24px}main{max-width:850px;margin:auto}h1{font:30px Georgia;color:#e9c77d}p{line-height:1.5;color:#c8c0b1}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px}button,a{font:inherit}button{min-height:62px;background:#17222c;color:#f4d99d;border:1px solid #9e824b;border-radius:12px;padding:12px;cursor:pointer}button:focus-visible{outline:3px solid white}a{color:#e9c77d}#result{min-height:70px;padding:15px 0}label{display:block;margin:16px 0}</style><main><a href="./">← Retour au jeu</a><h1>Studio du destin</h1><p>Testez les six cinématiques africaines en plein écran. Cette démonstration ne modifie ni votre partie ni vos trophées.</p><label><input type="checkbox" id="sound" checked> Effets sonores</label><div class="grid" id="list"></div><div id="result" role="status"></div><p>Six cinématiques africaines 3D · environ 3 secondes · chargement individuel. Les autres scènes ne sont pas encore disponibles en 3D.</p></main><script type="module">
+import {jouerVisionAfricaine,choisirVisionAfricaine} from './destin-afrique.js?v=2';
 function jouerVision(echo,audio,done){
  const t=echo.titre.toLowerCase(),v=echo.texte.toLowerCase(),good=echo.nature==='positive';
  const type=/coffre/.test(t)?'coffre':/semences/.test(t)?'recolte':/allié silencieux/.test(t)?'operation':/maison du serment/.test(t)?'maison':/vent soudain/.test(t)?'tempete':/puissance instable|réparation invisible|congélateur/.test(t)?'panne':/promotion/.test(v)?'promotion':/réconciliation|pardon|dialogue reprend/.test(v)?'lien':/contrat|commande|trésorerie|revenu|dette/.test(v)?'argent':'destin';
@@ -33,6 +33,8 @@ function jouerVision(echo,audio,done){
 }
 
 const demos=[
+ ['Le malade secouru','Le visiteur sous la pluie','Le vieil homme que vous avez accueilli a reçu des soins. Rétabli, il revient vous remercier.',[15,12,0,-2]],
+ ['La porte fermée','Le visiteur sous la pluie','Le vieil homme est reparti sous la pluie. Vous apprenez son décès quelques jours plus tard.',[-19,-15,-4,0]],
  ['Coffre piégé','Le coffre sans serrure','Le coffre était piégé. Il éclate et détruit les documents.',[-5,0,-15,-20]],
  ['Semences perdues','Les dernières semences','Les semences ont été consommées. La récolte suivante diminue.',[-5,-8,-14,-22]],
  ['Opération suspendue',"L'allié silencieux",'La suspension évite un échec plus coûteux.',[11,6,4,12]],
@@ -43,7 +45,7 @@ for(const [name,titre,texte,delta] of demos){
  const b=document.createElement('button');b.textContent=name;
  b.onclick=()=>{const echo={titre,texte,delta,nature:delta.every(v=>v>=0)?'positive':delta.every(v=>v<=0)?'negative':'mixte'};
  jouerVisionAfricaine(echo,{settings:{master:1,sfx:document.getElementById('sound').checked?1:0}},reason=>{
- document.getElementById('result').textContent=(reason==='joué'?'':reason==='passé'?'Animation passée. ':reason==='mouvement réduit'?'Animations réduites par vos réglages. ':'Vidéo non disponible : '+reason+'. ')+name+' — '+texte+' | Bourse : '+(delta[3]>0?'+':'')+delta[3];
+ document.getElementById('result').textContent=(reason==='joué'?'':reason==='passé'?'Animation passée. ':reason==='mouvement réduit'?'Animations réduites par vos réglages. ':'Vidéo non disponible : '+reason+'. ')+name+' — '+texte+' | '+['Spiritualité','Amour','Santé','Bourse'].map((p,i)=>p+' : '+(delta[i]>0?'+':'')+delta[i]).join(' · ');
  });};
  list.append(b);
 }
