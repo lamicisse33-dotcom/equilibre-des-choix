@@ -1,8 +1,8 @@
 {
   "format": "webp",
   "origin": "animations-destin-optimisees.zip",
-  "version": "2026-11-29-11-scenes",
-  "notes": "Onze WebP animés authentiques : six scènes antérieures et cinq nouvelles scènes associées aux conséquences précises des décisions.",
+  "version": "2026-11-29-12-scenes",
+  "notes": "Douze WebP animés réels. La ville en fête dispose de deux scènes différentes, selon que le joueur prend ou manque le dernier transport.",
   "files": [
     {
       "path": "destin-afrique-coffre.webp",
@@ -80,6 +80,13 @@
       "frames": 6,
       "durationMs": 1800,
       "sha256": "b79b0c4df0110fc1e7c1ce40a706c156139d9a590dc0e9ef8de20fab0274b634"
+    },
+    {
+      "path": "destin-afrique-ville-fete-transport-manque.webp",
+      "size": 304766,
+      "frames": 6,
+      "durationMs": 3000,
+      "sha256": "80debc8548cb65c8957a44a42edef9f8fe35e3b8cbf7da85bdd5b4a2f8de84a9"
     }
   ]
 }

@@ -22,6 +22,7 @@ function visionDisponible(titre,texte,delta){
  (t.includes('allié silencieux')&&v.includes('la faille subsiste et la confiance se dégrade'))||
  (t.includes("promesse d'exclusivité")&&v.includes('le contrat prévoit une rupture rapide et le client se retire'))||
  (t.includes('ville en fête')&&v.includes('vous arrivez à temps pour honorer votre engagement commercial'))||
+ (t.includes('ville en fête')&&v.includes('vous manquez le transport et payez une nuit de plus'))||
  (t.includes('trimestre sacrifié')&&v.includes('le contrat revient au concurrent; vos capacités restent inutilisées'));
 }
 export function avancerDestin(g,situation,choix,values){

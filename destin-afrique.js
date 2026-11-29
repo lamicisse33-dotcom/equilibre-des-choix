@@ -10,6 +10,7 @@ const ASSETS={
  allieRemplace:{file:'destin-afrique-allie-remplace.webp',title:'L’ALLIÉ SILENCIEUX',sound:'dealTension',at:160,duration:1800},
  exclusivite:{file:'destin-afrique-exclusivite-rompue.webp',title:'LA PROMESSE D’EXCLUSIVITÉ',sound:'contractLoss',at:160,duration:1800},
  villeFete:{file:'destin-afrique-ville-fete.webp',title:'LA VILLE EN FÊTE',sound:'festivalHope',at:110,duration:1680},
+ villeFeteManquee:{file:'destin-afrique-ville-fete-transport-manque.webp',title:'LE DERNIER TRANSPORT MANQUÉ',sound:'festivalLate',at:100,duration:3000},
  atelier:{file:'destin-afrique-atelier-inutilise.webp',title:'LE TRIMESTRE SACRIFIÉ',sound:'emptyWorkshop',at:160,duration:1800}
 };
 export function choisirVisionAfricaine(echo){
@@ -24,11 +25,12 @@ export function choisirVisionAfricaine(echo){
  if(t.includes('allié silencieux')&&v.includes('la faille subsiste et la confiance se dégrade'))return ASSETS.allieRemplace;
  if(t.includes("promesse d'exclusivité")&&v.includes('le contrat prévoit une rupture rapide et le client se retire'))return ASSETS.exclusivite;
  if(t.includes('ville en fête')&&v.includes('vous arrivez à temps pour honorer votre engagement commercial'))return ASSETS.villeFete;
+ if(t.includes('ville en fête')&&v.includes('vous manquez le transport et payez une nuit de plus'))return ASSETS.villeFeteManquee;
  if(t.includes('trimestre sacrifié')&&v.includes('le contrat revient au concurrent; vos capacités restent inutilisées'))return ASSETS.atelier;
  return null;
 }
 const pending=new Map();
-const CACHE_REV='destin-3d-20261129-11-scenes'; // Un chemin neuf evite tout ancien WebP du service worker.
+const CACHE_REV='destin-3d-20261129-12-scenes'; // Un chemin neuf evite tout ancien WebP du service worker.
 function analyserWebpAnime(buffer){
  const data=new DataView(buffer),b=new Uint8Array(buffer);
  const text=(start,len)=>String.fromCharCode(...b.slice(start,start+len));
@@ -108,6 +110,9 @@ function sonScene(state,kind,maxMs=3200){
  [392,294,220].forEach((f,i)=>note(f,i*.36,.60,.14,'sine'));
  }else if(kind==='festivalHope'){
  [330,440,554,660].forEach((f,i)=>note(f,i*.21,.38,.18,'triangle'));
+ }else if(kind==='festivalLate'){
+ [330,440,554].forEach((f,i)=>note(f,i*.19,.40,.11,'triangle'));
+ [196,174,147].forEach((f,i)=>note(f,1.48+i*.30,.52,.14,'sine'));
  }else if(kind==='emptyWorkshop'){
  [130,110,92].forEach((f,i)=>note(f,i*.36,.54,.12,'sine'));
  }else if(kind==='alert'){[0,.32,.64].forEach(t=>note(480,t,.24,.35,'triangle'));}
