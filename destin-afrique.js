@@ -72,9 +72,9 @@ function ouvrirAudio(audio){
  if(!v||!AC)return null;
  try{const ac=new AC();ac.resume().catch(()=>{});return {ac,v};}catch{return null;}
 }
-function sonScene(state,kind){
+function sonScene(state,kind,maxMs=3200){
  if(!state)return;
- const {ac,v}=state,now=ac.currentTime;
+ const {ac,v}=state,now=ac.currentTime,limit=Math.max(.25,Math.min(3,maxMs/1000));
  try{
  const out=ac.createGain();out.gain.value=v;out.connect(ac.destination);
  function note(freq,delay,duration,volume,type='sine'){
@@ -82,12 +82,12 @@ function sonScene(state,kind){
  o.type=type;o.frequency.setValueAtTime(freq,t);g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(volume,t+.025);g.gain.exponentialRampToValueAtTime(.001,t+duration);o.connect(g);g.connect(out);o.start(t);o.stop(t+duration+.03);
  }
  if(kind==='blast'||kind==='wind'){
- const n=ac.createBufferSource(),duration=kind==='blast'?1.55:1.9,b=ac.createBuffer(1,Math.ceil(ac.sampleRate*duration),ac.sampleRate),a=b.getChannelData(0);let slow=0;
+ const n=ac.createBufferSource(),duration=Math.min(kind==='blast'?1.55:1.9,limit),b=ac.createBuffer(1,Math.ceil(ac.sampleRate*duration),ac.sampleRate),a=b.getChannelData(0);let slow=0;
  for(let i=0;i<a.length;i++){let t=i/ac.sampleRate;slow=.94*slow+.06*(Math.random()*2-1);a[i]=kind==='blast'?(slow*2.8+(Math.random()*2-1)*Math.exp(-t*14)*.5)*Math.exp(-t*3.1):slow*(.6+.4*Math.sin(t*8))*Math.sin(Math.PI*t/duration)*1.4;}
  n.buffer=b;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=kind==='blast'?950:600;n.connect(lp);lp.connect(out);n.start(now);
- if(kind==='blast'){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(95,now);o.frequency.exponentialRampToValueAtTime(29,now+.7);g.gain.setValueAtTime(.7,now);g.gain.exponentialRampToValueAtTime(.001,now+.9);o.connect(g);g.connect(out);o.start(now);o.stop(now+.92);}
+ if(kind==='blast'){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(95,now);o.frequency.exponentialRampToValueAtTime(29,now+.7);g.gain.setValueAtTime(.7,now);g.gain.exponentialRampToValueAtTime(.001,now+.9);o.connect(g);g.connect(out);o.start(now);o.stop(now+Math.min(.92,limit));}
  }else if(kind==='rainHope'||kind==='rainRegret'){
- const dur=2.85,b=ac.createBuffer(1,Math.ceil(ac.sampleRate*dur),ac.sampleRate),samples=b.getChannelData(0);let previous=0;
+ const dur=Math.min(2.85,limit),b=ac.createBuffer(1,Math.ceil(ac.sampleRate*dur),ac.sampleRate),samples=b.getChannelData(0);let previous=0;
  for(let i=0;i<samples.length;i++){const t=i/ac.sampleRate,raw=Math.random()*2-1;previous=.86*previous+.14*raw;samples[i]=(raw*.14+previous*.4)*Math.min(1,t*9,(dur-t)*4)*(1-t*.16);}
  const n=ac.createBufferSource(),filter=ac.createBiquadFilter();filter.type='bandpass';filter.frequency.value=1700;filter.Q.value=.55;n.buffer=b;n.connect(filter);filter.connect(out);n.start(now);
  if(kind==='rainHope'){[196,247,294,392].forEach((f,i)=>note(f,1.05+i*.23,.85,.14));}
@@ -149,7 +149,7 @@ export function jouerVisionAfricaine(echo,audio,done,ancien,options={}){
     const reel=Math.max(100,duration);
     if(typeof options.onStart==='function')try{options.onStart(asset,reel);}catch(e){console.warn('Voix du destin',e);}
     later(()=>{
-     if(ctx?.ac.state==='running')sonScene(ctx,asset.sound);
+     if(ctx?.ac.state==='running')sonScene(ctx,asset.sound,reel-Math.min(asset.at,reel-80));
      else try{audio?.playSFX?.(asset.sound==='coins'?'harmony-sfx':'game-over-sfx',.25);}catch{}
     },Math.min(asset.at,reel-80));
     later(()=>{
