@@ -27,7 +27,7 @@
 <body>
 <main>
  <a href="./">← Retour au jeu</a>
- <h1>Studio du destin — 11 animations 3D</h1>
+ <h1>Studio du destin — 12 animations 3D</h1>
  <p>Chaque bouton lit le véritable fichier WebP animé du jeu, en plein écran et pour sa durée réelle. Aucun effet de remplacement n'est généré. Les essais ne modifient jamais vos choix ni vos ressources.</p>
  <div class="controls">
   <label><input type="checkbox" id="sound" checked> Bruitages</label>
@@ -38,7 +38,7 @@
  <p class="hint">Si un WebP manque, est fixe, ou ne se charge pas, le studio affichera une erreur. L'application n'affichera pas de scène dessinée à sa place.</p>
 </main>
 <script type="module">
-import {jouerVisionAfricaine,choisirVisionAfricaine} from './destin-afrique.js?v=3';
+import {jouerVisionAfricaine,choisirVisionAfricaine} from './destin-afrique.js?v=5';
 const DEMOS=[
  {nom:'Le malade secouru',titre:'Le visiteur sous la pluie',texte:'Le vieil homme que vous avez accueilli a reçu des soins. Rétabli, il revient vous remercier.',delta:[15,12,0,-2]},
  {nom:'La porte fermée',titre:'Le visiteur sous la pluie',texte:'Le vieil homme est reparti sous la pluie. Vous apprenez son décès quelques jours plus tard.',delta:[-19,-15,-4,0]},
@@ -50,6 +50,7 @@ const DEMOS=[
  {nom:"L'allié silencieux — remplacement",titre:"L'allié silencieux",texte:'Le nouvel responsable ignore les détails du dossier; la faille subsiste et la confiance se dégrade.',delta:[-6,-13,-3,-8]},
  {nom:"La promesse d'exclusivité — rupture",titre:"La promesse d'exclusivité",texte:'Le contrat prévoit une rupture rapide et le client se retire après quelques semaines.',delta:[-5,4,-7,-24]},
  {nom:'La ville en fête — engagement respecté',titre:'La ville en fête',texte:'La fête continue après le départ. Vous arrivez à temps pour honorer votre engagement commercial.',delta:[-5,0,-3,12]},
+ {nom:'La ville en fête — transport manqué',titre:'La ville en fête',texte:'Vous manquez le transport et payez une nuit de plus, mais conservez de nouveaux liens.',delta:[0,-6,-2,-9]},
  {nom:'Le trimestre sacrifié — atelier vide',titre:'Le trimestre sacrifié',texte:'Le contrat revient au concurrent; vos capacités restent inutilisées.',delta:[0,-4,-3,-15]}
 ];
 const zone=document.querySelector('#list');
