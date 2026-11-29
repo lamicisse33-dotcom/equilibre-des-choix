@@ -1,4 +1,4 @@
-import {jouerVisionAfricaine,preparerVisionAfricaine} from './destin-afrique.js?v=2';
+import {jouerVisionAfricaine,preparerVisionAfricaine} from './destin-afrique.js?v=3';
 import {initialiserSource,sourceVisible,enregistrerSource,celebrerSource} from './source-harmonie.js?v=85';
 import { dessinerVisuel, visuelEcho } from './visuels-contextuels.js?v=83';
 /**
@@ -943,7 +943,14 @@ class App {
         const rows=dialog.querySelector('[data-echo-effets]');rows.replaceChildren();
         ['Spiritualité','Amour','Santé','Argent'].forEach((name,i)=>{const delta=echo.delta[i];const row=document.createElement('div');row.textContent=(i===3?'Bourse':name)+' : '+(delta>0?'+':'')+delta;row.style.color=delta>0?'#9ce8bc':delta<0?'#ff998e':'#b9b5a9';if(i===3){row.style.fontWeight='700';row.style.fontSize='1.25em';row.style.padding='6px';}rows.append(row);});
         dialog.addEventListener('close',()=>{this.ui.arreterLecture();this.continuerApresSource();},{once:true});
-        jouerVisionAfricaine(echo,this.audio,()=>{dialog.showModal();this.ui.lireDestin(echo.texte);},jouerVision);
+        let voixCommencee=false;
+         jouerVisionAfricaine(echo,this.audio,()=>{
+             dialog.showModal();
+             if(!voixCommencee)this.ui.lireDestin(echo.texte);
+         },jouerVision,{onStart:()=>{
+             voixCommencee=true;
+             this.ui.lireDestin(echo.texte);
+         }});
     }
 
     confirmCard(data, mesh) {
