@@ -17,7 +17,12 @@ function visionDisponible(titre,texte,delta){
  (t.includes('coffre')&&v.includes('était piégé')&&!v.includes('sécuriser'))||
  (t.includes('semences')&&v.includes('semences ont été consommées'))||
  (t.includes('allié silencieux')&&/suspension évite|suspension permet/.test(v))||
- (delta[3]>0&&/commandes garanties compensent|nouveau contrat compense|licence vous assure un revenu supplémentaire|contrat est signé|vous signez sans concession/.test(v));
+ (delta[3]>0&&/commandes garanties compensent|nouveau contrat compense|licence vous assure un revenu supplémentaire|contrat est signé|vous signez sans concession/.test(v))||
+ (t.includes('contrat du client')&&v.includes('le client présente toujours le cadeau comme une faveur à lui rendre'))||
+ (t.includes('allié silencieux')&&v.includes('la faille subsiste et la confiance se dégrade'))||
+ (t.includes("promesse d'exclusivité")&&v.includes('le contrat prévoit une rupture rapide et le client se retire'))||
+ (t.includes('ville en fête')&&v.includes('vous arrivez à temps pour honorer votre engagement commercial'))||
+ (t.includes('trimestre sacrifié')&&v.includes('le contrat revient au concurrent; vos capacités restent inutilisées'));
 }
 export function avancerDestin(g,situation,choix,values){
  const tour=g.history.length+1;let destin=g.destin?{...g.destin}:{actif:true,hasard:.5,delai:.5,plan:null,compte:0};let echo=null;

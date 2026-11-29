@@ -1,4 +1,4 @@
-import {jouerVisionAfricaine,preparerVisionAfricaine} from './destin-afrique.js?v=3';
+import {jouerVisionAfricaine,preparerVisionAfricaine} from './destin-afrique.js?v=4';
 import {initialiserSource,sourceVisible,enregistrerSource,celebrerSource} from './source-harmonie.js?v=85';
 import { dessinerVisuel, visuelEcho } from './visuels-contextuels.js?v=83';
 /**
@@ -7,8 +7,8 @@ import { dessinerVisuel, visuelEcho } from './visuels-contextuels.js?v=83';
  */
 
 import { createEngine } from './strategy-mode.js?v=70';
-import { GameEngine } from './game-engine.js?v=83';
-import { recordJourney, journeyStats, portrait, explicationChoix } from './choix-simples.js?v=82';
+import { GameEngine } from './game-engine.js?v=84';
+import { recordJourney, journeyStats, portrait, explicationChoix } from './choix-simples.js?v=83';
 import { SceneManager } from './scene-manager.js?v=83';
 import { UIController } from './ui-controller.js?v=84';
 import { AudioController } from './audio-controller.js';

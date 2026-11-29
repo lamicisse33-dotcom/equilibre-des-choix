@@ -39,9 +39,17 @@ test('Chaque consequence choisit une scene unique et pertinente',()=>{
   ['destin-afrique-coffre.webp',{titre:'Le coffre sans serrure',texte:'Le coffre était piégé.',delta:[-5,0,-15,-20]}],
   ['destin-afrique-grenier.webp',{titre:'Les dernières semences',texte:'Les semences ont été consommées.',delta:[-5,-8,-14,-22]}],
   ['destin-afrique-operation.webp',{titre:"L'allié silencieux",texte:'La suspension évite une catastrophe.',delta:[11,6,4,12]}],
-  ['destin-afrique-fortune.webp',{titre:'Le trimestre sacrifié',texte:'Les commandes garanties compensent le sacrifice.',delta:[4,5,0,20]}]
+  ['destin-afrique-fortune.webp',{titre:'Le trimestre sacrifié',texte:'Les commandes garanties compensent le sacrifice.',delta:[4,5,0,20]}],
+  ['destin-afrique-client-cadeau.webp',{titre:'Le contrat du client',texte:'Le client présente toujours le cadeau comme une faveur à lui rendre; la négociation se tend.',delta:[4,4,0,-8]}],
+  ['destin-afrique-allie-remplace.webp',{titre:"L'allié silencieux",texte:'Le nouvel responsable ignore les détails du dossier; la faille subsiste et la confiance se dégrade.',delta:[-6,-13,-3,-8]}],
+  ['destin-afrique-exclusivite-rompue.webp',{titre:"La promesse d'exclusivité",texte:'Le contrat prévoit une rupture rapide et le client se retire après quelques semaines.',delta:[-5,4,-7,-24]}],
+  ['destin-afrique-ville-fete.webp',{titre:'La ville en fête',texte:'La fête continue après le départ. Vous arrivez à temps pour honorer votre engagement commercial.',delta:[-5,0,-3,12]}],
+  ['destin-afrique-atelier-inutilise.webp',{titre:'Le trimestre sacrifié',texte:'Le contrat revient au concurrent; vos capacités restent inutilisées.',delta:[0,-4,-3,-15]}]
  ];
  for(const [expected,echo] of cases)assert.equal(choisirVisionAfricaine(echo)?.file,expected);
  assert.equal(choisirVisionAfricaine({titre:'Le coffre sans serrure',texte:'Vous décidez de sécuriser le coffre piégé.',delta:[0,0,0,0]}),null);
  assert.equal(choisirVisionAfricaine({titre:'Inventaire',texte:'Aucune conséquence',delta:[0,0,0,0]}),null);
+ assert.equal(choisirVisionAfricaine({titre:'La ville en fête',texte:'Vous manquez le transport et payez une nuit de plus.',delta:[0,8,-2,-9]}),null);
+ assert.equal(choisirVisionAfricaine({titre:'Le trimestre sacrifié',texte:'Un concurrent accepte les conditions initiales.',delta:[0,-3,0,-12]}),null);
+ assert.equal(choisirVisionAfricaine({titre:"L'allié silencieux",texte:"La correction locale ne suffit pas; l'opération doit être reprise.",delta:[-5,-5,-3,-9]}),null);
 });
