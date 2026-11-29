@@ -1,8 +1,8 @@
 {
   "format": "webp",
   "origin": "animations-destin-optimisees.zip",
-  "version": "2026-11-29",
-  "notes": "Fichiers originaux reels, non regeneres. Remplacer physiquement les 6 fichiers a la racine.",
+  "version": "2026-11-29-11-scenes",
+  "notes": "Onze WebP animés authentiques : six scènes antérieures et cinq nouvelles scènes associées aux conséquences précises des décisions.",
   "files": [
     {
       "path": "destin-afrique-coffre.webp",
@@ -45,6 +45,41 @@
       "frames": 6,
       "durationMs": 3000,
       "sha256": "0946d56f645f8f09bae4d8f049f94a35df4bfbb2fac23abc85c1ec255edce50a"
+    },
+    {
+      "path": "destin-afrique-client-cadeau.webp",
+      "size": 400890,
+      "frames": 6,
+      "durationMs": 1800,
+      "sha256": "ac31d3984ac69b73158a3f25e56f77b4c341e1a1cc42a6ccd9d71b4eb6f84ba3"
+    },
+    {
+      "path": "destin-afrique-allie-remplace.webp",
+      "size": 424804,
+      "frames": 6,
+      "durationMs": 1800,
+      "sha256": "ff8088e52757900b2d10b74c8a998cff8301343d201edba70e10f863868347c8"
+    },
+    {
+      "path": "destin-afrique-exclusivite-rompue.webp",
+      "size": 427806,
+      "frames": 6,
+      "durationMs": 1800,
+      "sha256": "013dabf6d6b5d8f220c31a961c9d9397361e6b8b968c7fde9585d68ee3fa7861"
+    },
+    {
+      "path": "destin-afrique-ville-fete.webp",
+      "size": 452234,
+      "frames": 6,
+      "durationMs": 1680,
+      "sha256": "b66d1a4d2f55f189ea8e53f512d911c067815de4b0c7a05144abca6e42682801"
+    },
+    {
+      "path": "destin-afrique-atelier-inutilise.webp",
+      "size": 342214,
+      "frames": 6,
+      "durationMs": 1800,
+      "sha256": "b79b0c4df0110fc1e7c1ce40a706c156139d9a590dc0e9ef8de20fab0274b634"
     }
   ]
 }

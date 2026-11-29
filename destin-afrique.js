@@ -5,7 +5,12 @@ const ASSETS={
  coffre:{file:'destin-afrique-coffre.webp',title:'COFFRE PIÉGÉ',sound:'blast',at:300,duration:960},
  grenier:{file:'destin-afrique-grenier.webp',title:'SEMENCES PERDUES',sound:'wind',at:300,duration:1140},
  operation:{file:'destin-afrique-operation.webp',title:'OPÉRATION SUSPENDUE',sound:'alert',at:100,duration:1020},
- fortune:{file:'destin-afrique-fortune.webp',title:'FORTUNE INATTENDUE',sound:'coins',at:140,duration:1020}
+ fortune:{file:'destin-afrique-fortune.webp',title:'FORTUNE INATTENDUE',sound:'coins',at:140,duration:1020},
+ contrat:{file:'destin-afrique-client-cadeau.webp',title:'LE CONTRAT DU CLIENT',sound:'dealTension',at:180,duration:1800},
+ allieRemplace:{file:'destin-afrique-allie-remplace.webp',title:'L’ALLIÉ SILENCIEUX',sound:'dealTension',at:160,duration:1800},
+ exclusivite:{file:'destin-afrique-exclusivite-rompue.webp',title:'LA PROMESSE D’EXCLUSIVITÉ',sound:'contractLoss',at:160,duration:1800},
+ villeFete:{file:'destin-afrique-ville-fete.webp',title:'LA VILLE EN FÊTE',sound:'festivalHope',at:110,duration:1680},
+ atelier:{file:'destin-afrique-atelier-inutilise.webp',title:'LE TRIMESTRE SACRIFIÉ',sound:'emptyWorkshop',at:160,duration:1800}
 };
 export function choisirVisionAfricaine(echo){
  const t=(echo?.titre||'').toLowerCase(),v=(echo?.texte||'').toLowerCase();
@@ -15,10 +20,15 @@ export function choisirVisionAfricaine(echo){
  if(t.includes('semences')&&v.includes('semences ont été consommées'))return ASSETS.grenier;
  if(t.includes('allié silencieux')&&/suspension évite|suspension permet/.test(v))return ASSETS.operation;
  if(echo?.delta?.[3]>0&&/commandes garanties compensent|nouveau contrat compense|licence vous assure un revenu supplémentaire|contrat est signé|vous signez sans concession/.test(v))return ASSETS.fortune;
+ if(t.includes('contrat du client')&&v.includes('le client présente toujours le cadeau comme une faveur à lui rendre'))return ASSETS.contrat;
+ if(t.includes('allié silencieux')&&v.includes('la faille subsiste et la confiance se dégrade'))return ASSETS.allieRemplace;
+ if(t.includes("promesse d'exclusivité")&&v.includes('le contrat prévoit une rupture rapide et le client se retire'))return ASSETS.exclusivite;
+ if(t.includes('ville en fête')&&v.includes('vous arrivez à temps pour honorer votre engagement commercial'))return ASSETS.villeFete;
+ if(t.includes('trimestre sacrifié')&&v.includes('le contrat revient au concurrent; vos capacités restent inutilisées'))return ASSETS.atelier;
  return null;
 }
 const pending=new Map();
-const CACHE_REV='destin-3d-20261129'; // Un chemin neuf evite tout ancien WebP du service worker.
+const CACHE_REV='destin-3d-20261129-11-scenes'; // Un chemin neuf evite tout ancien WebP du service worker.
 function analyserWebpAnime(buffer){
  const data=new DataView(buffer),b=new Uint8Array(buffer);
  const text=(start,len)=>String.fromCharCode(...b.slice(start,start+len));
@@ -92,6 +102,14 @@ function sonScene(state,kind,maxMs=3200){
  const n=ac.createBufferSource(),filter=ac.createBiquadFilter();filter.type='bandpass';filter.frequency.value=1700;filter.Q.value=.55;n.buffer=b;n.connect(filter);filter.connect(out);n.start(now);
  if(kind==='rainHope'){[196,247,294,392].forEach((f,i)=>note(f,1.05+i*.23,.85,.14));}
  else{[196,175,147].forEach((f,i)=>note(f,1.15+i*.25,.9,.18));}
+ }else if(kind==='dealTension'){
+ [246,220,196].forEach((f,i)=>note(f,i*.30,.45,.15,'triangle'));
+ }else if(kind==='contractLoss'){
+ [392,294,220].forEach((f,i)=>note(f,i*.36,.60,.14,'sine'));
+ }else if(kind==='festivalHope'){
+ [330,440,554,660].forEach((f,i)=>note(f,i*.21,.38,.18,'triangle'));
+ }else if(kind==='emptyWorkshop'){
+ [130,110,92].forEach((f,i)=>note(f,i*.36,.54,.12,'sine'));
  }else if(kind==='alert'){[0,.32,.64].forEach(t=>note(480,t,.24,.35,'triangle'));}
  else{[660,880,1100,1320,1760].forEach((f,i)=>note(f,i*.13,.7,.23,'sine'));[196,294,392].forEach(f=>note(f,.25,1.3,.12,'sine'));}
  }catch{}

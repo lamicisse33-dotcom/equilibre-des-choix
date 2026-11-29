@@ -1,4 +1,4 @@
-const VERSION = 'v92-destin-afrique-3d-optimise';
+const VERSION = 'v93-destin-afrique-11-scenes';
 const CACHE_NAME = `equilibre-${VERSION}`;
 
 // Dependances distantes : mises en cache a la volee, jamais en precache
@@ -16,7 +16,7 @@ const ASSETS = [
   './',
   './index.html',
   './decouverte.html',
-  './choix-simples.js?v=82',
+  './choix-simples.js?v=83',
   './personnages.js?v=76',
   './assets/personnages/famille.webp',
   './assets/personnages/mere.webp',
@@ -29,7 +29,7 @@ const ASSETS = [
   './duel-controller.js',
   './game-config.js',
   './game-engine.js',
-  './game-engine.js?v=83',
+  './game-engine.js?v=84',
   './strategy-mode.js',
   './strategy-ui.js',
   './strategy-ui.css',
@@ -45,8 +45,8 @@ const ASSETS = [
   './transition-controller.js',
   './ui-controller.js',
   './ui-controller.js?v=84',
-  './main.js?v=91',
-  './destin-afrique.js?v=3',
+  './main.js?v=92',
+  './destin-afrique.js?v=4',
   './vfx-controller.js',
   './assets/card-back-texture-v2.webp',
   './assets/card-back-texture.webp',

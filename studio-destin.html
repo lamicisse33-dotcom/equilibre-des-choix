@@ -27,7 +27,7 @@
 <body>
 <main>
  <a href="./">← Retour au jeu</a>
- <h1>Studio du destin — 6 animations 3D</h1>
+ <h1>Studio du destin — 11 animations 3D</h1>
  <p>Chaque bouton lit le véritable fichier WebP animé du jeu, en plein écran et pour sa durée réelle. Aucun effet de remplacement n'est généré. Les essais ne modifient jamais vos choix ni vos ressources.</p>
  <div class="controls">
   <label><input type="checkbox" id="sound" checked> Bruitages</label>
@@ -45,7 +45,12 @@ const DEMOS=[
  {nom:'Le coffre piégé',titre:'Le coffre sans serrure',texte:'Le coffre était piégé. Il éclate et détruit les documents.',delta:[-5,0,-15,-20]},
  {nom:'Les semences perdues',titre:'Les dernières semences',texte:'Les semences ont été consommées. La récolte suivante diminue.',delta:[-5,-8,-14,-22]},
  {nom:"L'opération suspendue",titre:"L'allié silencieux",texte:'La suspension évite un échec plus coûteux.',delta:[11,6,4,12]},
- {nom:'La fortune inattendue',titre:'Le trimestre sacrifié',texte:'Les commandes garanties compensent la remise.',delta:[4,5,0,20]}
+ {nom:'La fortune inattendue',titre:'Le trimestre sacrifié',texte:'Les commandes garanties compensent la remise.',delta:[4,5,0,20]},
+ {nom:'Le contrat du client',titre:'Le contrat du client',texte:'Le client présente toujours le cadeau comme une faveur à lui rendre; la négociation se tend.',delta:[4,4,0,-8]},
+ {nom:"L'allié silencieux — remplacement",titre:"L'allié silencieux",texte:'Le nouvel responsable ignore les détails du dossier; la faille subsiste et la confiance se dégrade.',delta:[-6,-13,-3,-8]},
+ {nom:"La promesse d'exclusivité — rupture",titre:"La promesse d'exclusivité",texte:'Le contrat prévoit une rupture rapide et le client se retire après quelques semaines.',delta:[-5,4,-7,-24]},
+ {nom:'La ville en fête — engagement respecté',titre:'La ville en fête',texte:'La fête continue après le départ. Vous arrivez à temps pour honorer votre engagement commercial.',delta:[-5,0,-3,12]},
+ {nom:'Le trimestre sacrifié — atelier vide',titre:'Le trimestre sacrifié',texte:'Le contrat revient au concurrent; vos capacités restent inutilisées.',delta:[0,-4,-3,-15]}
 ];
 const zone=document.querySelector('#list');
 const status=document.querySelector('#result');
