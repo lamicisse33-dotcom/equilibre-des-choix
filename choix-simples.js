@@ -11,15 +11,26 @@ const ECHOS={...{"51:0":[["Une exposition inattendue","Souvenez-vous de votre d�
 function destinInitial(random){return {actif:true,hasard:random(),delai:random(),plan:null,joue:false,compte:0};}
 function ordreDestin(order,destin,random){if(!destin.actif)return order;const candidats=[48,49,50,...Array.from({length:10},(_,i)=>51+i)];const id=candidats[Math.floor(random()*candidats.length)];const o=order.filter(i=>i!==id);o.splice(Math.min(2,Math.floor(random()*3)),0,id);return o.slice(0,LENGTH);}
 function appliquerEcho(values,effets){return values.map((v,i)=>{const d=effets[i];if(i===3)return clamp(v+d,0,100);if(d===0)return v;if(d>0)return Math.round(v+Math.sign(50-v)*Math.min(Math.abs(50-v),d));return clamp(v+(v>65?1:-1)*Math.abs(d),0,100);});}
+function visionDisponible(titre,texte,delta){
+ const t=titre.toLowerCase(),v=texte.toLowerCase();
+ return (t.includes('visiteur sous la pluie')&&/que vous avez accueilli|apprenez son décès/.test(v))||
+ (t.includes('coffre')&&v.includes('était piégé')&&!v.includes('sécuriser'))||
+ (t.includes('semences')&&v.includes('semences ont été consommées'))||
+ (t.includes('allié silencieux')&&/suspension évite|suspension permet/.test(v))||
+ (delta[3]>0&&/commandes garanties compensent|nouveau contrat compense|licence vous assure un revenu supplémentaire|contrat est signé|vous signez sans concession/.test(v));
+}
 export function avancerDestin(g,situation,choix,values){
  const tour=g.history.length+1;let destin=g.destin?{...g.destin}:{actif:true,hasard:.5,delai:.5,plan:null,compte:0};let echo=null;
  const count=destin.compte??(destin.joue?1:0);destin.compte=count;destin.actif=true;
  const options=expertAt(situation)?.echoes[choix]||ECHOS[situation+':'+choix];
- if(count<2&&!destin.plan&&options&&tour<=8){
+ if(count<2&&options&&tour<=8){
  const max=Math.min(count===0?4:5,count===0?6-tour:10-tour);
- if(max>=2){const h=((destin.hasard??.5)+count*.61803398875)%1;const d=((destin.delai??.5)+count*.38196601125)%1;const e=options[Math.min(options.length-1,Math.floor(h*options.length))];destin.plan={tour:tour+2+Math.floor(d*(max-1)),origine:tour,e};}
+ if(max>=2){const h=((destin.hasard??.5)+count*.61803398875)%1;const d=((destin.delai??.5)+count*.38196601125)%1;const e=options[Math.min(options.length-1,Math.floor(h*options.length))];
+ const cinema=visionDisponible(e[0],e[1],e[2]);
+ if(!destin.plan||(cinema&&!destin.plan.cinema&&destin.plan.tour>=tour+2)){destin.plan={tour:tour+2+Math.floor(d*(max-1)),origine:tour,e,cinema};}
  }
- if(destin.plan&&tour===destin.plan.tour){const p=destin.plan;const apres=appliquerEcho(values,p.e[2]);echo={titre:p.e[0],texte:p.e[1],note:p.e[3],nature:p.e[2].every(v=>v>=0)?'positive':p.e[2].every(v=>v<=0)?'negative':'mixte',origine:p.origine,delta:apres.map((v,i)=>v-values[i])};values=apres;destin={...destin,compte:count+1,joue:count+1>=2,plan:null};}
+ }
+ if(destin.plan&&tour===destin.plan.tour){const p=destin.plan;const apres=appliquerEcho(values,p.e[2]);echo={titre:p.e[0],texte:p.e[1],note:p.e[3],nature:p.e[2].every(v=>v>=0)?'positive':p.e[2].every(v=>v<=0)?'negative':'mixte',origine:p.origine,delta:apres.map((v,i)=>v-values[i]),cinema:visionDisponible(p.e[0],p.e[1],p.e[2])};values=apres;destin={...destin,compte:count+1,joue:count+1>=2,plan:null};}
  return {values,destin,echo};}
 
 export function explicationChoix(situation,choix){return expertAt(situation)?.feedback[choix] || DILEMMES[situation-40]?.[5]?.[choix] || ['Ce choix peut fragiliser plusieurs piliers.','Ce choix comporte des avantages et des sacrifices.','Cette décision favorise le retour vers l’harmonie.'][qualiteChoix(situation,choix)];}
@@ -102,9 +113,12 @@ function expertOrder(random,seen,start,count){
  const n=count/32768,blocked=new Set(seen),recent=new Set(seen.slice(-20).filter(id=>id>=start&&id<start+count).map(id=>Math.floor((id-start)/32768)));
  const last=new Map();seen.forEach((id,i)=>{if(id>=start&&id<start+count)last.set(Math.floor((id-start)/32768),i);});
  const available=Array.from({length:n},(_,i)=>i),order=[];
+ const cinematic=available.filter(i=>EXPERT_FAMILIES[i].options.some(o=>visionDisponible(EXPERT_FAMILIES[i].title,o.echo,o.delta)));
  for(let i=0;i<10;i++){
-  const oldest=Math.min(...available.map(f=>last.get(f)??-1));
-  let pool=available.filter(f=>(last.get(f)??-1)===oldest);
+  const eligible=available.filter(f=>cinematic.includes(f));
+  const group=([0,1,4,5,6].includes(i)&&eligible.length)?eligible:available;
+  const oldest=Math.min(...group.map(f=>last.get(f)??-1));
+  let pool=group.filter(f=>(last.get(f)??-1)===oldest);
   if(pool.length>1){const preferred=pool.filter(f=>!recent.has(f));if(preferred.length)pool=preferred;}
   const f=pool[Math.floor(random()*pool.length)];available.splice(available.indexOf(f),1);
   let v=Math.floor(random()*32768);while(blocked.has(start+f*32768+v))v=(v+1)%32768;
