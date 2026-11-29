@@ -1,0 +1,50 @@
+{
+  "format": "webp",
+  "origin": "animations-destin-optimisees.zip",
+  "version": "2026-11-29",
+  "notes": "Fichiers originaux reels, non regeneres. Remplacer physiquement les 6 fichiers a la racine.",
+  "files": [
+    {
+      "path": "destin-afrique-coffre.webp",
+      "size": 344244,
+      "frames": 6,
+      "durationMs": 960,
+      "sha256": "ce092bf3fb0cc8cd04e6ad03c781308c3de3e02c4f61f7e5f2363aff49aedb0e"
+    },
+    {
+      "path": "destin-afrique-grenier.webp",
+      "size": 373312,
+      "frames": 6,
+      "durationMs": 1140,
+      "sha256": "74c268e5756c2d129ef9fc8b2e5ff4ee2ed1ff1bd0ad4a7bf321d6bc06318ffc"
+    },
+    {
+      "path": "destin-afrique-operation.webp",
+      "size": 309390,
+      "frames": 6,
+      "durationMs": 1020,
+      "sha256": "9acf94e6d3637268e6684661f6e259a9a95041f164f1e6dde5f86213bbb67d53"
+    },
+    {
+      "path": "destin-afrique-fortune.webp",
+      "size": 364976,
+      "frames": 6,
+      "durationMs": 1020,
+      "sha256": "824ce25a9d0bedcc26d3d2c188b2d06eb7e08d100b4baa053071b87bbac603f1"
+    },
+    {
+      "path": "destin-afrique-malade-secouru.webp",
+      "size": 300912,
+      "frames": 6,
+      "durationMs": 3300,
+      "sha256": "4a2ccc95873f6a310415e53f3a89ec96c4f709c62f3b1b543179d7dff572b282"
+    },
+    {
+      "path": "destin-afrique-porte-fermee.webp",
+      "size": 299138,
+      "frames": 6,
+      "durationMs": 3000,
+      "sha256": "0946d56f645f8f09bae4d8f049f94a35df4bfbb2fac23abc85c1ec255edce50a"
+    }
+  ]
+}
