@@ -1,4 +1,4 @@
-const VERSION = 'v95-audience';
+const VERSION = 'v96-audience';
 const CACHE_NAME = `equilibre-${VERSION}`;
 
 // Dependances distantes : mises en cache a la volee, jamais en precache
