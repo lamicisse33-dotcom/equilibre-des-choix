@@ -1492,7 +1492,7 @@ body.choix-simples #harmony-badge,body.choix-simples #harmony-streak,body.choix-
 @media(max-width:420px){#miroir-resultat .bilan-grille{gap:10px;}#miroir-resultat .bilan-ligne{font-size:.72rem;}#game-over.bilan-choix .actions-row{gap:8px;}#game-over.bilan-choix #restart-btn{padding:12px 20px;}}
 </style>
 <link rel="stylesheet" href="./source-harmonie.css?v=85">
-</head>
+<style id="khalam-legacy-viewport">html,body{min-height:100vh;}@supports(height:100dvh){html,body{min-height:100dvh;}}</style></head>
 <body>
 
     <!-- LOADING OVERLAY -->
@@ -2138,6 +2138,25 @@ body.choix-simples #harmony-badge,body.choix-simples #harmony-streak,body.choix-
 <script>
 /* KHALAM — suivi d’audience interne (sans GPS, ni adresse IP conservée). */
 (function(){try{if(!window.crypto||!crypto.getRandomValues)return;var game="choix",endpoint='https://app.khalam.app/api/game-analytics',key='khalam_game_device',id=localStorage.getItem(key);if(!/^[a-f0-9]{64}$/.test(id||'')){id=Array.from(crypto.getRandomValues(new Uint8Array(32)),function(x){return x.toString(16).padStart(2,'0')}).join('');localStorage.setItem(key,id)}var installed=function(){var yes=navigator.standalone===true||['standalone','fullscreen','minimal-ui'].some(function(x){return matchMedia('(display-mode: '+x+')').matches});if(yes)localStorage.setItem('khalam_game_installed','1');return yes||localStorage.getItem('khalam_game_installed')==='1'||(window.avIsInstalled?.()===true)};var ua=navigator.userAgent,device=/iPad/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1)?'iPad':/iPhone/.test(ua)?'iPhone':/Android/.test(ua)?'Android':'Ordinateur';var busy=false,last=0;function mesures(){try{var s=JSON.parse(localStorage.getItem('equilibre_statistics')||'null');return s?{parties:s.gamesPlayed,points:s.highestScore}:{};}catch(_){return {}}}function mode(){if(game!=='atoutvie')return 'jeu';if(location.pathname.endsWith('accueil.html'))return 'accueil';if(location.pathname.endsWith('online.html'))return 'en ligne';return 'solo'}async function send(force){if(busy||document.hidden||!navigator.onLine||(!force&&Date.now()-last<25000))return;busy=true;last=Date.now();try{var region='';try{region=new Intl.Locale(navigator.language).region||''}catch(_){}await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jeu:game,id:id,version:"v96-audience",...mesures(),nom:game==='atoutvie'?(localStorage.getItem('atoutvie_nom_joueur')||''):'',zone:Intl.DateTimeFormat().resolvedOptions().timeZone,region:region,appareil:device,installe:!!installed(),mode:mode()}),signal:AbortSignal.timeout(12000)})}catch(_){}finally{busy=false}}window.addEventListener('appinstalled',function(){localStorage.setItem('khalam_game_installed','1');send(true)});window.addEventListener('online',function(){send(true)});document.addEventListener('visibilitychange',function(){if(!document.hidden)send(true)});setInterval(send,30000);send(true)}catch(_){}})();
+</script>
+<script>
+/* KHALAM · ÉQUILIBRE DES CHOIX — installation multiplateforme */
+(function(){
+ var pending=null,shown=false;
+ function installed(){try{return navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;}catch(_){return navigator.standalone===true;}}
+ function close(){var b=document.getElementById('edc-install');if(b)b.remove();}
+ function later(){try{sessionStorage.setItem('edc-install-later','1');}catch(_){}close();}
+ function show(){if(shown||installed()||!document.body)return;try{if(sessionStorage.getItem('edc-install-later')==='1')return;}catch(_){}shown=true;
+  var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/i.test(ua),android=/Android/i.test(ua);
+  var msg=ios?'Dans Safari : Partager ⬆️ puis « Sur l’écran d’accueil ».':android?'Menu ⋮ puis « Installer l’application » ou « Ajouter à l’écran d’accueil ».':'Utilisez l’icône d’installation de la barre d’adresse ou le menu du navigateur.';
+  var b=document.createElement('aside');b.id='edc-install';b.setAttribute('role','dialog');b.style.cssText='position:fixed;z-index:2147483000;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:470px;margin:auto;padding:12px;border:1px solid #c9a227;border-radius:14px;background:#17102d;color:#f4e8c9;box-shadow:0 8px 28px #0009;display:flex;align-items:center;gap:10px;font:13px/1.4 Georgia,serif;box-sizing:border-box';
+  var d=document.createElement('div');d.style.flex='1';var strong=document.createElement('strong');strong.style.color='#e6ce7a';strong.textContent='Installer ÉQUILIBRE DES CHOIX';var p=document.createElement('div');p.style.marginTop='3px';p.textContent=msg;d.append(strong,p);
+  var a=document.createElement('button');a.textContent='Installer';a.style.cssText='padding:10px;border:0;border-radius:9px;background:#e6ce7a;color:#17102d;font-weight:bold';a.onclick=async function(){if(pending){var e=pending;pending=null;close();try{await e.prompt();await e.userChoice;}catch(_){}return;}a.textContent='Suivez les étapes';};
+  var x=document.createElement('button');x.textContent='×';x.setAttribute('aria-label','Plus tard');x.style.cssText='border:0;background:none;color:#fff;font-size:20px';x.onclick=later;b.append(d,a,x);document.body.appendChild(b);
+ }
+ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();pending=e;setTimeout(show,1200);});
+ window.addEventListener('appinstalled',close);setTimeout(show,5000);
+})();
 </script>
 </body>
 </html>
